@@ -1,0 +1,187 @@
+// Pooja Car A/C - Business constants
+export const BUSINESS = {
+  name: "Pooja Car A/C",
+  nameHindi: "पूजा कार ए/सी",
+  tagline: "Complete Car Care Under One Roof",
+  phone: "+91 98224 34730",
+  phoneRaw: "+919822434730",
+  whatsapp: "+91 94229 61417",
+  whatsappRaw: "919422961417",
+  email: "poojacarac@gmail.com",
+  address:
+    "Cottage Corner, Savedi, Ahilyanagar, Maharashtra 414003, India",
+  shortAddress: "Cottage Corner, Savedi, Ahilyanagar",
+  mapsLink: "https://maps.app.goo.gl/y2FqX2ZCaT9p6Qmv5",
+  mapsEmbed:
+    "https://www.google.com/maps?q=Pooja+Car+A%2FC+Cottage+Corner+Savedi+Ahilyanagar&output=embed",
+  rating: 4.2,
+  reviewsCount: 380,
+  yearsExperience: 18,
+  hours: {
+    weekdays: "9:30 AM – 7:30 PM",
+    sunday: "Closed",
+  },
+  hoursShort: "Mon–Sat · 9:30 AM – 7:30 PM",
+  socials: {
+    instagram: "https://instagram.com/pooja_car_ac",
+    facebook: "https://www.facebook.com/search/top?q=pooja%20car%20a%2Fc",
+    whatsapp: "https://wa.me/919422961417",
+    youtube: "https://www.youtube.com/results?search_query=pooja+car+ac+ahilyanagar",
+  },
+};
+
+export const WHATSAPP_LINK = (msg = "Hi, I'd like to book a service for my car.") =>
+  `https://wa.me/${BUSINESS.whatsappRaw}?text=${encodeURIComponent(msg)}`;
+
+export const CALL_LINK = `tel:${BUSINESS.phoneRaw}`;
+
+export const SERVICES = [
+  {
+    id: "ac",
+    title: "Car A/C Service & Repairs",
+    icon: "Snowflake",
+    desc: "Gas refill, compressor service, cooling diagnostics & complete A/C overhaul.",
+  },
+  {
+    id: "suspension",
+    title: "Suspension Work",
+    icon: "GitCompare",
+    desc: "Shocker replacement, bushings, ball joints — for a noise-free, smooth ride.",
+  },
+  {
+    id: "engine",
+    title: "Engine Work",
+    icon: "Cog",
+    desc: "Overhauling, tuning, timing belt & full engine restoration by experts.",
+  },
+  {
+    id: "brake",
+    title: "Brake & Clutch Repairs",
+    icon: "Disc3",
+    desc: "Pads, discs, clutch plates & hydraulic system — uncompromised safety.",
+  },
+  {
+    id: "electrical",
+    title: "Electrical Work",
+    icon: "Zap",
+    desc: "Wiring, battery, starter, alternator & full electrical fault-finding.",
+  },
+  {
+    id: "scan",
+    title: "Vehicle Scanning & Diagnostics",
+    icon: "ScanLine",
+    desc: "Advanced OBD-II scanning. Live data, fault codes & precise reports.",
+  },
+  {
+    id: "accidental",
+    title: "Accidental Repair Jobs",
+    icon: "Wrench",
+    desc: "Denting, painting, panel replacement & complete crash restoration.",
+  },
+  {
+    id: "insurance",
+    title: "Insurance Claim Assistance",
+    icon: "ShieldCheck",
+    desc: "Cashless claims, surveyor coordination & end-to-end paperwork support.",
+  },
+  {
+    id: "general",
+    title: "General Car Servicing",
+    icon: "Car",
+    desc: "Oil, filters, coolant, periodic inspection — your car, always road-ready.",
+  },
+];
+
+export const WHY_US = [
+  "Experienced Technicians",
+  "Latest Diagnostic Equipment",
+  "Genuine Spare Parts",
+  "Transparent Pricing",
+  "Quick Turnaround",
+  "Insurance Claim Support",
+  "Complete Vehicle Solutions",
+  "Customer Satisfaction Focus",
+];
+
+export const COUNTERS = [
+  { label: "Vehicles Serviced", value: 24000, suffix: "+" },
+  { label: "Happy Customers", value: 12000, suffix: "+" },
+  { label: "Years of Experience", value: 18, suffix: "" },
+  { label: "Insurance Claims Processed", value: 3200, suffix: "+" },
+];
+
+export const INSURANCE_STEPS = [
+  {
+    title: "Vehicle Inspection",
+    desc: "On-arrival damage survey with photographic documentation.",
+  },
+  {
+    title: "Documentation Support",
+    desc: "We prepare every form — RC, policy, FIR, estimates.",
+  },
+  {
+    title: "Insurance Coordination",
+    desc: "Direct liaison with surveyors & insurance desks.",
+  },
+  {
+    title: "Repair Approval",
+    desc: "Cashless approval, transparent labour & parts list.",
+  },
+  {
+    title: "Vehicle Delivery",
+    desc: "Quality-checked, washed & handed over — stress-free.",
+  },
+];
+
+export const REVIEWS = [
+  {
+    name: "Rohan Deshmukh",
+    rating: 5,
+    text:
+      "Best A/C service in Ahilyanagar. Cooling came back like brand new and pricing was very fair. The team explained every step.",
+    role: "Honda City Owner",
+    initial: "RD",
+  },
+  {
+    name: "Priya Kulkarni",
+    rating: 5,
+    text:
+      "Got my accidental claim done end-to-end. Zero running around — they coordinated with the insurance and delivered a flawless paint job.",
+    role: "Maruti Brezza Owner",
+    initial: "PK",
+  },
+  {
+    name: "Sandeep Patil",
+    rating: 4,
+    text:
+      "Honest workshop. Diagnostics caught an issue two other garages missed. Engine runs smoother than ever now.",
+    role: "Hyundai Creta Owner",
+    initial: "SP",
+  },
+  {
+    name: "Aniket Joshi",
+    rating: 5,
+    text:
+      "Suspension job was perfect. They use genuine parts and don't push unnecessary work. Highly recommended.",
+    role: "Mahindra XUV Owner",
+    initial: "AJ",
+  },
+  {
+    name: "Sneha More",
+    rating: 5,
+    text:
+      "Quick turnaround on a complex electrical issue. Professional, transparent and trustworthy. My go-to garage from now on.",
+    role: "Toyota Innova Owner",
+    initial: "SM",
+  },
+  {
+    name: "Vikas Shinde",
+    rating: 4,
+    text:
+      "Great experience. WhatsApp updates with photos during the service. Felt like I was right there. Will visit again.",
+    role: "Tata Nexon Owner",
+    initial: "VS",
+  },
+];
+
+export const GALLERY = Array.from({ length: 19 }, (_, i) => `/assets/workshop-${i + 1}.jpeg`);

@@ -35,8 +35,8 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
-        <a href="#top" data-testid="navbar-brand" className="flex items-center gap-3 group">
-          <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-md bg-white p-1 flex items-center justify-center shadow-[0_0_20px_rgba(0,122,255,0.35)] overflow-hidden">
+        <a href="#top" data-testid="navbar-brand" className="flex items-center gap-3.5 group">
+          <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-white p-1.5 flex items-center justify-center shadow-[0_0_24px_rgba(0,122,255,0.4)] ring-1 ring-white/10 overflow-hidden transition-transform group-hover:scale-105">
             <img
               src="/assets/pooja-logo.png"
               alt="Pooja Car A/C"
@@ -44,10 +44,10 @@ export default function Navbar() {
             />
           </div>
           <div className="leading-tight">
-            <div className="font-display font-bold text-white text-[15px] sm:text-base">
+            <div className="font-display font-bold text-white text-lg sm:text-xl tracking-tight">
               {BUSINESS.name}
             </div>
-            <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+            <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-400 mt-0.5">
               Car Care · Est. 2007
             </div>
           </div>

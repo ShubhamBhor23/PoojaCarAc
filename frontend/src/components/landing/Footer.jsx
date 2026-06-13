@@ -18,8 +18,8 @@ export default function Footer() {
         <div className="grid lg:grid-cols-12 gap-12 mb-14">
           {/* Brand */}
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-14 h-14 rounded-md bg-white p-1.5 flex items-center justify-center shadow-[0_0_25px_rgba(0,122,255,0.4)] overflow-hidden">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-20 h-20 rounded-lg bg-white p-2 flex items-center justify-center shadow-[0_0_30px_rgba(0,122,255,0.4)] ring-1 ring-white/10 overflow-hidden">
                 <img
                   src="/assets/pooja-logo.png"
                   alt="Pooja Car A/C"
@@ -27,10 +27,10 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <div className="font-display font-bold text-white text-xl">
+                <div className="font-display font-bold text-white text-2xl sm:text-3xl tracking-tight">
                   {BUSINESS.name}
                 </div>
-                <div className="text-xs uppercase tracking-[0.2em] text-zinc-500">
+                <div className="text-xs uppercase tracking-[0.2em] text-zinc-500 mt-1">
                   {BUSINESS.tagline}
                 </div>
               </div>

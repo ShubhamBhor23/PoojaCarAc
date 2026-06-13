@@ -1,5 +1,5 @@
 import { Instagram, Facebook, Youtube, MessageCircle, Phone, MapPin } from "lucide-react";
-import { BUSINESS, SERVICES, CALL_LINK, WHATSAPP_LINK } from "@/lib/constants";
+import { BUSINESS, CALL_LINK, WHATSAPP_LINK } from "@/lib/constants";
 
 export default function Footer() {
   const socials = [
@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid lg:grid-cols-12 gap-12 mb-14">
           {/* Brand */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-7">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-14 h-14 rounded-md bg-white p-1.5 flex items-center justify-center shadow-[0_0_25px_rgba(0,122,255,0.4)] overflow-hidden">
                 <img
@@ -60,28 +60,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Services */}
-          <div className="lg:col-span-3">
-            <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#007AFF] mb-5">
-              Services
-            </div>
-            <ul className="space-y-3">
-              {SERVICES.slice(0, 6).map((s) => (
-                <li key={s.id}>
-                  <a
-                    href="#services"
-                    data-testid={`footer-link-${s.id}`}
-                    className="text-zinc-400 hover:text-white text-sm transition-colors"
-                  >
-                    {s.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           {/* Contact */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#007AFF] mb-5">
               Contact
             </div>

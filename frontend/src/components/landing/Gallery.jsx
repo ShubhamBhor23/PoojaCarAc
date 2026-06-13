@@ -1,93 +1,37 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, GitCompare } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Camera } from "lucide-react";
 import { GALLERY } from "@/lib/constants";
 
-// Pick a diverse subset for the masonry grid; full list available for lightbox
-const MASONRY = [
-  { src: GALLERY[0], h: "row-span-2" },
-  { src: GALLERY[2], h: "" },
-  { src: GALLERY[5], h: "" },
-  { src: GALLERY[6], h: "row-span-2" },
-  { src: GALLERY[8], h: "" },
-  { src: GALLERY[10], h: "" },
-  { src: GALLERY[12], h: "row-span-2" },
-  { src: GALLERY[14], h: "" },
-  { src: GALLERY[16], h: "" },
-  { src: GALLERY[17], h: "" },
+// Bento-style masonry layout using all 19 workshop photos for a rich photo dump
+const TILE_SPANS = [
+  "row-span-2",
+  "",
+  "",
+  "row-span-2",
+  "",
+  "",
+  "row-span-2",
+  "",
+  "",
+  "",
+  "row-span-2",
+  "",
+  "",
+  "row-span-2",
+  "",
+  "",
+  "row-span-2",
+  "",
+  "",
 ];
-
-// Before / After pairs (using two related shots from the workshop set)
-const BEFORE_AFTER = [
-  { before: GALLERY[3], after: GALLERY[4], label: "A/C Restoration" },
-  { before: GALLERY[7], after: GALLERY[9], label: "Engine Service" },
-  { before: GALLERY[11], after: GALLERY[13], label: "Panel & Paint" },
-];
-
-function BeforeAfterSlider({ before, after, label }) {
-  const [pos, setPos] = useState(50);
-  return (
-    <div className="relative w-full aspect-[16/10] overflow-hidden rounded-sm border border-white/10 select-none">
-      <img
-        src={after}
-        alt={`After — ${label}`}
-        draggable={false}
-        className="absolute inset-0 w-full h-full object-cover"
-      />
-      <div
-        className="absolute inset-0 overflow-hidden"
-        style={{ width: `${pos}%` }}
-      >
-        <img
-          src={before}
-          alt={`Before — ${label}`}
-          draggable={false}
-          className="absolute inset-0 h-full object-cover"
-          style={{ width: `${pos > 0 ? (100 / pos) * 100 : 0}%` }}
-        />
-      </div>
-
-      {/* Labels */}
-      <div className="absolute top-3 left-3 px-2.5 py-1 text-[10px] uppercase tracking-widest bg-black/60 backdrop-blur-md text-white rounded-sm">
-        Before
-      </div>
-      <div className="absolute top-3 right-3 px-2.5 py-1 text-[10px] uppercase tracking-widest bg-[#007AFF] text-white rounded-sm">
-        After
-      </div>
-
-      {/* Handle */}
-      <div
-        className="absolute top-0 bottom-0 w-0.5 bg-white pointer-events-none"
-        style={{ left: `${pos}%` }}
-      >
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-[0_0_20px_rgba(0,122,255,0.6)]">
-          <GitCompare className="w-4 h-4 text-black" />
-        </div>
-      </div>
-
-      <input
-        type="range"
-        min={0}
-        max={100}
-        value={pos}
-        onChange={(e) => setPos(Number(e.target.value))}
-        data-testid={`ba-slider-${label}`}
-        className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize"
-        aria-label={`Before after slider for ${label}`}
-      />
-
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-black/70 backdrop-blur-md text-white text-xs rounded-sm">
-        {label}
-      </div>
-    </div>
-  );
-}
 
 export default function Gallery() {
   const [lightboxIdx, setLightboxIdx] = useState(null);
 
   const next = () => setLightboxIdx((i) => (i + 1) % GALLERY.length);
-  const prev = () => setLightboxIdx((i) => (i - 1 + GALLERY.length) % GALLERY.length);
+  const prev = () =>
+    setLightboxIdx((i) => (i - 1 + GALLERY.length) % GALLERY.length);
 
   return (
     <section
@@ -101,49 +45,43 @@ export default function Gallery() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="max-w-2xl mb-14"
+          className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-14"
         >
-          <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#007AFF] mb-4">
-            Before · After
+          <div className="max-w-2xl">
+            <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#007AFF] mb-4">
+              The Garage · Photo Dump
+            </div>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.02] tracking-tight">
+              Inside the workshop.
+              <br />
+              <span className="text-zinc-500">Real work, real cars.</span>
+            </h2>
+            <p className="mt-5 text-zinc-400 font-light max-w-xl">
+              A walk-through of our bays, equipment, ongoing jobs and genuine
+              parts. Tap any photo to view fullscreen.
+            </p>
           </div>
-          <h2 className="font-display text-4xl sm:text-5xl font-bold text-white leading-[1.05] tracking-tight">
-            Real work. Real cars.
-            <br />
-            <span className="text-zinc-500">Real results.</span>
-          </h2>
+          <div className="flex items-center gap-2 text-zinc-500 text-sm">
+            <Camera className="w-4 h-4" strokeWidth={1.6} />
+            <span>{GALLERY.length} photos</span>
+          </div>
         </motion.div>
 
-        {/* Before/After sliders */}
-        <div className="grid md:grid-cols-3 gap-5 mb-12">
-          {BEFORE_AFTER.map((ba) => (
-            <motion.div
-              key={ba.label}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              data-testid={`before-after-${ba.label}`}
-            >
-              <BeforeAfterSlider {...ba} />
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Masonry */}
-        <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[180px] sm:auto-rows-[220px] gap-3">
-          {MASONRY.map((m, i) => (
+        {/* Masonry — uses all 19 workshop photos */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 auto-rows-[160px] sm:auto-rows-[220px] gap-3">
+          {GALLERY.map((src, i) => (
             <motion.button
-              key={i}
+              key={src}
               initial={{ opacity: 0, scale: 0.96 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-30px" }}
-              transition={{ duration: 0.5, delay: i * 0.04 }}
-              onClick={() => setLightboxIdx(GALLERY.indexOf(m.src))}
+              transition={{ duration: 0.45, delay: (i % 8) * 0.04 }}
+              onClick={() => setLightboxIdx(i)}
               data-testid={`gallery-tile-${i}`}
-              className={`group relative overflow-hidden rounded-sm border border-white/5 ${m.h}`}
+              className={`group relative overflow-hidden rounded-sm border border-white/5 ${TILE_SPANS[i] || ""}`}
             >
               <img
-                src={m.src}
+                src={src}
                 alt={`Workshop photo ${i + 1}`}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 loading="lazy"
@@ -151,7 +89,7 @@ export default function Gallery() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="absolute bottom-3 left-3 right-3 text-left text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">
                 <span className="px-2 py-1 bg-black/60 rounded-sm">
-                  View larger
+                  View larger · {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
             </motion.button>

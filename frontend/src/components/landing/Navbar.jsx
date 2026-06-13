@@ -36,8 +36,12 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
         <a href="#top" data-testid="navbar-brand" className="flex items-center gap-3 group">
-          <div className="relative w-10 h-10 rounded-md bg-gradient-to-br from-[#007AFF] to-[#003a7a] flex items-center justify-center font-display font-extrabold text-white text-lg shadow-[0_0_20px_rgba(0,122,255,0.5)]">
-            P
+          <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-md bg-white p-1 flex items-center justify-center shadow-[0_0_20px_rgba(0,122,255,0.35)] overflow-hidden">
+            <img
+              src="/assets/pooja-logo.png"
+              alt="Pooja Car A/C"
+              className="w-full h-full object-contain"
+            />
           </div>
           <div className="leading-tight">
             <div className="font-display font-bold text-white text-[15px] sm:text-base">

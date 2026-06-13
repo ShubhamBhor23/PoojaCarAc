@@ -19,8 +19,12 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-md bg-gradient-to-br from-[#007AFF] to-[#003a7a] flex items-center justify-center font-display font-extrabold text-white text-xl shadow-[0_0_25px_rgba(0,122,255,0.4)]">
-                P
+              <div className="w-14 h-14 rounded-md bg-white p-1.5 flex items-center justify-center shadow-[0_0_25px_rgba(0,122,255,0.4)] overflow-hidden">
+                <img
+                  src="/assets/pooja-logo.png"
+                  alt="Pooja Car A/C"
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div>
                 <div className="font-display font-bold text-white text-xl">
@@ -127,10 +131,38 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-zinc-500">
+        <div className="pt-6 border-t border-white/5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 text-xs text-zinc-500">
           <div data-testid="copyright">
             © {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.
           </div>
+
+          {/* Designed by NexaWeb Solutions */}
+          <a
+            href="mailto:hello.nexawebsolutions@gmail.com"
+            data-testid="designed-by-nexaweb"
+            className="group flex items-center gap-3 px-4 py-2.5 rounded-sm border border-white/8 bg-white/[0.02] hover:bg-white/5 hover:border-white/15 transition-all"
+            aria-label="Designed by NexaWeb Solutions — Email hello.nexawebsolutions@gmail.com"
+          >
+            <span className="text-[10px] uppercase tracking-[0.25em] text-zinc-500 group-hover:text-zinc-300 transition-colors">
+              Designed by
+            </span>
+            <div className="w-8 h-8 rounded-full bg-white overflow-hidden flex items-center justify-center shrink-0">
+              <img
+                src="/assets/nexaweb-logo.jpeg"
+                alt="NexaWeb Solutions"
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <div className="leading-tight">
+              <div className="text-[13px] font-medium text-white">
+                NexaWeb Solutions
+              </div>
+              <div className="text-[10px] text-zinc-500 group-hover:text-[#007AFF] transition-colors">
+                hello.nexawebsolutions@gmail.com
+              </div>
+            </div>
+          </a>
+
           <div className="flex items-center gap-4">
             <span>Made with care in Ahilyanagar</span>
             <span className="hidden sm:inline">·</span>

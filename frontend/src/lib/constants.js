@@ -26,7 +26,7 @@ export const BUSINESS = {
     instagram: "https://instagram.com/pooja_car_ac",
     facebook: "https://www.facebook.com/search/top?q=pooja%20car%20a%2Fc",
     whatsapp: "https://wa.me/919422961417",
-    youtube: "https://www.youtube.com/results?search_query=pooja+car+ac+ahilyanagar",
+    youtube: "https://youtube.com/@poojacarac?si=K641Y3U9b94Aglzb",
   },
 };
 

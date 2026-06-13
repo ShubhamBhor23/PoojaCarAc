@@ -1,0 +1,92 @@
+{
+  "project_name": "Pooja Car A/C",
+  "theme": "Dark",
+  "archetype": "Archetype 5 (Luxury)",
+  "color_palette": {
+    "base_background": "#0A0A0A",
+    "surface": "#121212",
+    "surface_elevated": "rgba(255, 255, 255, 0.03)",
+    "primary_accent": "#007AFF",
+    "secondary_accent": "#C0C0C0",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#A1A1AA",
+    "border_color": "rgba(255, 255, 255, 0.1)",
+    "glass_background": "rgba(18, 18, 18, 0.6)",
+    "glass_border": "rgba(255, 255, 255, 0.08)",
+    "gradient_glow": "linear-gradient(135deg, rgba(0, 122, 255, 0.15) 0%, rgba(0, 0, 0, 0) 100%)"
+  },
+  "typography": {
+    "heading_font": "Cabinet Grotesk, sans-serif",
+    "body_font": "Outfit, sans-serif",
+    "hierarchy": {
+      "h1": "text-5xl sm:text-6xl font-black tracking-tighter leading-none text-white",
+      "h2": "text-4xl sm:text-5xl font-bold tracking-tight text-white",
+      "h3": "text-2xl sm:text-3xl font-bold tracking-tight text-white",
+      "body": "text-base sm:text-lg font-light leading-relaxed text-zinc-400",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em] text-blue-500"
+    }
+  },
+  "layout_and_spacing": {
+    "generous_spacing": "py-24 sm:py-32",
+    "grid_bento": "grid-cols-1 md:grid-cols-3 gap-6 md:gap-8",
+    "container": "max-w-7xl mx-auto px-6"
+  },
+  "surface_strategies": {
+    "glassmorphism": {
+      "background": "bg-black/60",
+      "blur": "backdrop-blur-xl backdrop-saturate-150",
+      "border": "border border-white/10",
+      "shadow": "shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
+    },
+    "cards": "Flat background with 1px subtle border, no heavy shadow. On hover, apply a slight lift and a subtle electric blue glow.",
+    "buttons": "Sharp edges or minimal radius (rounded-sm). Primary CTAs use Electric Blue (#007AFF) with high contrast text. Secondary buttons use transparent background with 1px border."
+  },
+  "motion_and_interaction": {
+    "hover_states": "Interactive elements must have clear hover states. Cards should translate-y-1 and increase border opacity. Buttons should increase brightness.",
+    "scroll_reveal": "Use framer-motion for smooth staggered reveals on section entry (opacity 0 to 1, y 20 to 0).",
+    "animated_counters": "Use framer-motion useInView to count up the numeric metrics (Vehicles Serviced, etc.).",
+    "exploded_car_svg": "Create an inline SVG of a car (Ferrari style) with distinct `<g>` elements for wheels, body, engine. Use Framer Motion useScroll and useTransform to animate these groups apart horizontally/vertically as the user scrolls, revealing the 'exploded' view on a light/white section background."
+  },
+  "components_instructions": {
+    "navbar": "Sticky header (z-50) using crystal glassmorphism. Desktop links visible, mobile hamburger. Includes WhatsApp/Call CTAs.",
+    "hero": "Cinematic background image with dark gradient overlay (from-black/80 via-black/40 to-transparent). H1 prominently displayed. Two CTAs: WhatsApp (Primary), Call (Secondary).",
+    "services_grid": "9 glassmorphism cards. Include duotone icons (lucide-react or phosphor). Map to: A/C, Engine, Suspension, Electrical, Insurance, Accidental, etc.",
+    "gallery": "Masonry or bento-style grid for Before & After photos using the workshop assets. Include a lightbox or hover-expand effect.",
+    "reviews": "Carousel or grid of premium dark cards showing 4.2 star rating.",
+    "insurance_timeline": "Vertical 5-step animated timeline. Line fills up dynamically on scroll.",
+    "workshop_showcase": "Parallax section utilizing multiple workshop assets. The background moves slightly slower than the foreground content.",
+    "contact": "Google Map embed. Address, phone, WhatsApp details.",
+    "sticky_mobile_cta": "Mobile-only fixed bottom bar (z-50) with 'Call', 'WhatsApp', 'Directions' icons/buttons.",
+    "social": "Footer icons for Instagram (@pooja_car_ac), Facebook, WhatsApp, YouTube."
+  },
+  "image_assets": {
+    "hero_backgrounds": [
+      "https://images.unsplash.com/photo-1760713164476-7eb5063b3d07?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBjYXIlMjBkYXJrJTIwY2luZW1hdGljfGVufDB8fHx8MTc4MTMyOTY5Mnww&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1753792707171-162cc17211ca?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBjYXIlMjBkYXJrJTIwY2luZW1hdGljfGVufDB8fHx8MTc4MTMyOTY5Mnww&ixlib=rb-4.1.0&q=85"
+    ],
+    "workshop_gallery": [
+      "/assets/workshop-1.jpeg",
+      "/assets/workshop-2.jpeg",
+      "/assets/workshop-3.jpeg",
+      "/assets/workshop-4.jpeg",
+      "/assets/workshop-5.jpeg",
+      "/assets/workshop-6.jpeg",
+      "/assets/workshop-7.jpeg",
+      "/assets/workshop-8.jpeg",
+      "/assets/workshop-9.jpeg",
+      "/assets/workshop-10.jpeg",
+      "/assets/workshop-11.jpeg",
+      "/assets/workshop-12.jpeg",
+      "/assets/workshop-13.jpeg",
+      "/assets/workshop-14.jpeg",
+      "/assets/workshop-15.jpeg",
+      "/assets/workshop-16.jpeg",
+      "/assets/workshop-17.jpeg",
+      "/assets/workshop-18.jpeg",
+      "/assets/workshop-19.jpeg"
+    ]
+  },
+  "icons": "Use lucide-react with standard sizing and stroke-width 1.5 for a premium feel.",
+  "testing": "All interactive and key informational elements MUST include a `data-testid` attribute. E.g., `data-testid=\"hero-whatsapp-button\"`.",
+  "instructions_to_main_agent": "Implement a dark luxury theme landing page with React and Tailwind. Use Cabinet Grotesk and Outfit fonts via @fontsource or google fonts. Follow glassmorphism specs closely. The Ferrari exploded view should be a white/light section to contrast with the dark theme, using an SVG and Framer Motion's scroll tracking. Use the provided workshop assets for galleries. Ensure responsive design and mobile sticky CTA."
+}

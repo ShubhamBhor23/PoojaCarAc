@@ -5,6 +5,8 @@ export const BUSINESS = {
   tagline: "Complete Car Care Under One Roof",
   phone: "+91 98224 34730",
   phoneRaw: "+919822434730",
+  phone2: "+91 77760 28903",
+  phone2Raw: "+917776028903",
   whatsapp: "+91 94229 61417",
   whatsappRaw: "919422961417",
   email: "poojacarac@gmail.com",
@@ -16,12 +18,13 @@ export const BUSINESS = {
     "https://www.google.com/maps?q=Pooja+Car+A%2FC+Cottage+Corner+Savedi+Ahilyanagar&output=embed",
   rating: 4.2,
   reviewsCount: 380,
-  yearsExperience: 18,
+  yearsExperience: 24,
+  established: 2002,
   hours: {
-    weekdays: "9:30 AM – 7:30 PM",
+    weekdays: "9:30 AM – 7:00 PM",
     sunday: "Closed",
   },
-  hoursShort: "Mon–Sat · 9:30 AM – 7:30 PM",
+  hoursShort: "Mon–Sat · 9:30 AM – 7:00 PM",
   socials: {
     instagram: "https://instagram.com/pooja_car_ac",
     facebook: "https://www.facebook.com/search/top?q=pooja%20car%20a%2Fc",
@@ -90,6 +93,12 @@ export const SERVICES = [
     icon: "Car",
     desc: "Oil, filters, coolant, periodic inspection — your car, always road-ready.",
   },
+  {
+    id: "interior",
+    title: "Interior & Teflon Coating",
+    icon: "Sparkles",
+    desc: "Deep interior detailing, fabric protection & Teflon body coating for showroom shine.",
+  },
 ];
 
 export const WHY_US = [
@@ -106,7 +115,7 @@ export const WHY_US = [
 export const COUNTERS = [
   { label: "Vehicles Serviced", value: 24000, suffix: "+" },
   { label: "Happy Customers", value: 12000, suffix: "+" },
-  { label: "Years of Experience", value: 18, suffix: "" },
+  { label: "Years of Experience", value: 24, suffix: "" },
   { label: "Insurance Claims Processed", value: 3200, suffix: "+" },
 ];
 
@@ -185,3 +194,26 @@ export const REVIEWS = [
 ];
 
 export const GALLERY = Array.from({ length: 19 }, (_, i) => `/assets/workshop-${i + 1}.jpeg`);
+
+export const BRANDS = [
+  { name: "Maruti Suzuki", file: "suzuki.png" },
+  { name: "Hyundai", file: "hyundai.png" },
+  { name: "Tata", file: "tata.png" },
+  { name: "Mahindra", file: "mahindra.png" },
+  { name: "Honda", file: "honda.png" },
+  { name: "Toyota", file: "toyota.png" },
+  { name: "Kia", file: "kia.png" },
+  { name: "Skoda", file: "skoda.png" },
+  { name: "Volkswagen", file: "volkswagen.png" },
+  { name: "Ford", file: "ford.png" },
+  { name: "BMW", file: "bmw.png" },
+  { name: "Mercedes-Benz", file: "mercedes-benz.png" },
+  { name: "Audi", file: "audi.png" },
+  { name: "Nissan", file: "nissan.png" },
+  { name: "MG", file: "mg.png" },
+  { name: "Renault", file: "renault.png" },
+  { name: "Chevrolet", file: "chevrolet.png" },
+  { name: "Jeep", file: "jeep.png" },
+  { name: "Volvo", file: "volvo.png" },
+  { name: "Mitsubishi", file: "mitsubishi.png" },
+];

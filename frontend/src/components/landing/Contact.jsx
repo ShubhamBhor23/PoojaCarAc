@@ -100,6 +100,14 @@ export default function Contact() {
                 <div className="text-white font-medium text-base">
                   {BUSINESS.phone}
                 </div>
+                <a
+                  href={`tel:${BUSINESS.phone2Raw}`}
+                  data-testid="contact-call-2"
+                  className="text-zinc-400 hover:text-white text-sm transition-colors"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {BUSINESS.phone2}
+                </a>
               </div>
               <span className="text-xs text-zinc-500 group-hover:text-[#007AFF] transition-colors">
                 Tap →

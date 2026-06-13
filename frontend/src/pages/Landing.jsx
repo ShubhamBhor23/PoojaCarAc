@@ -8,6 +8,7 @@ import ExplodedCar from "@/components/landing/ExplodedCar";
 import Reviews from "@/components/landing/Reviews";
 import InsuranceTimeline from "@/components/landing/InsuranceTimeline";
 import WorkshopShowcase from "@/components/landing/WorkshopShowcase";
+import BrandsMarquee from "@/components/landing/BrandsMarquee";
 import Contact from "@/components/landing/Contact";
 import Footer from "@/components/landing/Footer";
 import StickyMobileCTA from "@/components/landing/StickyMobileCTA";
@@ -33,6 +34,7 @@ export default function Landing() {
       <Navbar />
       <Hero />
       <Services />
+      <BrandsMarquee />
       <WhyChooseUs />
       <Gallery />
       <ExplodedCar />

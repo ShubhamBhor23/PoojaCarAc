@@ -48,7 +48,7 @@ export default function Navbar() {
               {BUSINESS.name}
             </div>
             <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-400 mt-0.5">
-              Car Care · Est. 2007
+              Car Care · Est. 2002
             </div>
           </div>
         </a>

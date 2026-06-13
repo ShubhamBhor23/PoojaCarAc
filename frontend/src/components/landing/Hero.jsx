@@ -121,12 +121,11 @@ export default function Hero() {
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-[88px] font-extrabold leading-[0.95] tracking-tight text-white max-w-4xl"
         >
-          Expert Car Service
+          Expert Car Service.
           <br />
-          <span className="text-gradient-silver">& Repairs You</span>
+          <span className="text-gradient-silver">Repairs You Can</span>
           <br />
           <span className="relative inline-block">
-            Can{" "}
             <span className="relative">
               Trust
               <svg
@@ -198,7 +197,7 @@ export default function Hero() {
           className="mt-16 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/5 border border-white/5 rounded-sm overflow-hidden max-w-3xl"
         >
           {[
-            ["18+", "Years"],
+            ["24+", "Years"],
             ["24K+", "Vehicles Serviced"],
             ["4.2★", "Google Rated"],
             ["3.2K+", "Insurance Claims"],

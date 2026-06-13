@@ -9,11 +9,12 @@ import {
   Wrench,
   ShieldCheck,
   Car,
+  Sparkles,
   ArrowUpRight,
 } from "lucide-react";
 import { SERVICES, WHATSAPP_LINK } from "@/lib/constants";
 
-const ICONS = { Snowflake, GitCompare, Cog, Disc3, Zap, ScanLine, Wrench, ShieldCheck, Car };
+const ICONS = { Snowflake, GitCompare, Cog, Disc3, Zap, ScanLine, Wrench, ShieldCheck, Car, Sparkles };
 
 export default function Services() {
   return (

@@ -37,7 +37,7 @@ export default function Footer() {
             </div>
             <p className="text-zinc-400 font-light text-sm leading-relaxed max-w-md mb-6">
               Ahilyanagar&apos;s trusted automotive workshop for A/C, engine,
-              suspension, electrical and insurance claim work. {BUSINESS.yearsExperience}+ years of expertise.
+              suspension, electrical and insurance claim work. {BUSINESS.yearsExperience}+ years of expertise since {BUSINESS.established}.
             </p>
 
             <div className="flex items-center gap-3">
@@ -86,6 +86,16 @@ export default function Footer() {
                   className="hover:text-white transition-colors"
                 >
                   {BUSINESS.phone}
+                </a>
+              </li>
+              <li className="flex items-center gap-3 text-zinc-400">
+                <Phone className="w-4 h-4 text-zinc-500" />
+                <a
+                  href={`tel:${BUSINESS.phone2Raw}`}
+                  data-testid="footer-phone-2"
+                  className="hover:text-white transition-colors"
+                >
+                  {BUSINESS.phone2}
                 </a>
               </li>
               <li className="flex items-center gap-3 text-zinc-400">

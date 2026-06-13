@@ -61,7 +61,7 @@ export default function Hero() {
       <div className="absolute -top-40 left-1/4 w-[600px] h-[600px] rounded-full bg-[#007AFF]/15 blur-[160px] pointer-events-none" />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-36 sm:pt-40 pb-20 min-h-screen flex flex-col justify-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-36 sm:pt-40 pb-32 lg:pb-20 min-h-screen flex flex-col justify-center">
         {/* Trust pills */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}

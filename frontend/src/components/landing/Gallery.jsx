@@ -43,7 +43,7 @@ function BeforeAfterSlider({ before, after, label }) {
           alt={`Before — ${label}`}
           draggable={false}
           className="absolute inset-0 h-full object-cover"
-          style={{ width: `${(100 / pos) * 100}%` }}
+          style={{ width: `${pos > 0 ? (100 / pos) * 100 : 0}%` }}
         />
       </div>
 

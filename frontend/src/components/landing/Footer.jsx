@@ -28,9 +28,12 @@ export default function Footer() {
               </div>
               <div>
                 <div className="font-display font-bold text-white text-2xl sm:text-3xl tracking-tight">
-                  {BUSINESS.name}
+                  {BUSINESS.shortName}
                 </div>
-                <div className="text-xs uppercase tracking-[0.2em] text-zinc-500 mt-1">
+                <div className="text-[11px] uppercase tracking-[0.2em] text-zinc-500 mt-1">
+                  {BUSINESS.subName}
+                </div>
+                <div className="text-[10px] uppercase tracking-[0.25em] text-[#007AFF] mt-1.5">
                   {BUSINESS.tagline}
                 </div>
               </div>

@@ -16,10 +16,10 @@ import { BUSINESS } from "@/lib/constants";
 
 export default function Landing() {
   useEffect(() => {
-    document.title = `${BUSINESS.name} — ${BUSINESS.tagline}`;
+    document.title = `${BUSINESS.fullName} — ${BUSINESS.tagline}`;
     // basic meta description
     const desc =
-      "Premium car service in Ahilyanagar. A/C, engine, suspension, brakes, electrical, diagnostics, accidental repairs and insurance claim assistance.";
+      "Pooja Car AC & Multi Car Service Station, Ahilyanagar — Car AC repair, gas filling, Hyundai & Kia black-oil AC specialists, engine, suspension, brake, electrical, diagnostics, dent paint, accidental repairs and cashless insurance claim assistance.";
     let m = document.querySelector('meta[name="description"]');
     if (!m) {
       m = document.createElement("meta");

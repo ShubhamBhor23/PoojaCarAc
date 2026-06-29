@@ -45,7 +45,7 @@ export default function WorkshopShowcase() {
 
               <dl className="mt-10 grid grid-cols-2 gap-px bg-white/5 border border-white/5">
                 {[
-                  ["6", "Service Bays"],
+                  ["9", "Service Bays"],
                   ["12", "Certified Technicians"],
                   ["100%", "Genuine Parts"],
                   ["24/7", "Roadside Support"],

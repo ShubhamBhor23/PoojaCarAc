@@ -111,7 +111,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#007AFF] mb-5"
         >
-          {BUSINESS.tagline}
+          {BUSINESS.fullName}
         </motion.div>
 
         {/* Headline */}
@@ -156,9 +156,11 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.3 }}
           className="mt-8 max-w-2xl text-base sm:text-lg font-light text-zinc-300 leading-relaxed"
         >
-          From A/C servicing to engine repairs, suspension work, electrical
-          diagnostics, insurance claims, and accidental repairs — we keep your
-          vehicle running at its best.
+          {BUSINESS.tagline}.{" "}
+          <span className="text-white font-medium">{BUSINESS.subTagline}</span>
+          <br className="hidden sm:block" />
+          From A/C servicing to engine repairs, suspension, electricals,
+          accidental repairs and insurance claims — we keep your vehicle at its best.
         </motion.p>
 
         {/* CTAs */}
@@ -169,7 +171,9 @@ export default function Hero() {
           className="mt-10 flex flex-wrap items-center gap-3"
         >
           <a
-            href={WHATSAPP_LINK("Hi! I'd like to book a service for my car at Pooja Car A/C.")}
+            href={WHATSAPP_LINK(
+              `Hi! I'd like to book a service for my car at ${BUSINESS.shortName}.`
+            )}
             target="_blank"
             rel="noopener noreferrer"
             data-testid="hero-book-service"
@@ -182,10 +186,24 @@ export default function Hero() {
           <a
             href={CALL_LINK}
             data-testid="hero-call-now"
-            className="flex items-center gap-3 px-7 py-4 border border-white/15 text-white rounded-sm hover:bg-white/5 transition-colors"
+            className="flex items-center gap-3 px-6 py-4 border border-white/15 text-white rounded-sm hover:bg-white/5 transition-colors"
           >
             <Phone className="w-5 h-5" strokeWidth={1.7} />
-            Call Now · {BUSINESS.phone}
+            <span className="flex flex-col items-start leading-tight">
+              <span className="text-[10px] uppercase tracking-widest text-zinc-400">Call Now</span>
+              <span className="font-medium">{BUSINESS.phoneShort}</span>
+            </span>
+          </a>
+          <a
+            href={`tel:${BUSINESS.phone2Raw}`}
+            data-testid="hero-call-now-2"
+            className="flex items-center gap-3 px-6 py-4 border border-white/15 text-white rounded-sm hover:bg-white/5 transition-colors"
+          >
+            <Phone className="w-5 h-5" strokeWidth={1.7} />
+            <span className="flex flex-col items-start leading-tight">
+              <span className="text-[10px] uppercase tracking-widest text-zinc-400">Or Call</span>
+              <span className="font-medium">{BUSINESS.phone2Short}</span>
+            </span>
           </a>
         </motion.div>
 

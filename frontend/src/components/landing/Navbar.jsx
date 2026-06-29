@@ -43,17 +43,17 @@ export default function Navbar() {
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="leading-tight">
-            <div className="font-display font-bold text-white text-lg sm:text-xl tracking-tight">
-              {BUSINESS.name}
+          <div className="leading-tight min-w-0">
+            <div className="font-display font-bold text-white text-lg sm:text-xl tracking-tight whitespace-nowrap">
+              {BUSINESS.shortName}
             </div>
-            <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-400 mt-0.5">
-              Car Care · Est. 2002
+            <div className="hidden sm:block text-[9px] uppercase tracking-[0.18em] text-zinc-400 mt-0.5 whitespace-nowrap">
+              Multi Car Service Station · Est. 2002
             </div>
           </div>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-1">
           {links.map((l) => (
             <a
               key={l.id}
@@ -67,7 +67,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-2">
+        <div className="hidden xl:flex items-center gap-2">
           <a
             href={CALL_LINK}
             data-testid="navbar-call"
@@ -91,7 +91,7 @@ export default function Navbar() {
         <button
           data-testid="navbar-menu-toggle"
           onClick={() => setOpen(!open)}
-          className="lg:hidden p-2 text-white"
+          className="xl:hidden p-2 text-white"
           aria-label="Toggle menu"
         >
           {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -105,7 +105,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:hidden overflow-hidden bg-black/95 backdrop-blur-xl border-t border-white/5"
+            className="xl:hidden overflow-hidden bg-black/95 backdrop-blur-xl border-t border-white/5"
           >
             <div className="px-6 py-6 flex flex-col gap-1">
               {links.map((l) => (

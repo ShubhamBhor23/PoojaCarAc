@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Snowflake,
@@ -12,11 +13,28 @@ import {
   Sparkles,
   ArrowUpRight,
 } from "lucide-react";
-import { SERVICES, WHATSAPP_LINK } from "@/lib/constants";
+import { SERVICES } from "@/lib/constants";
+import { SERVICE_DETAILS } from "@/lib/services-detail";
+import ServiceDetailModal from "@/components/landing/ServiceDetailModal";
 
-const ICONS = { Snowflake, GitCompare, Cog, Disc3, Zap, ScanLine, Wrench, ShieldCheck, Car, Sparkles };
+const ICONS = {
+  Snowflake,
+  GitCompare,
+  Cog,
+  Disc3,
+  Zap,
+  ScanLine,
+  Wrench,
+  ShieldCheck,
+  Car,
+  Sparkles,
+};
 
 export default function Services() {
+  const [activeId, setActiveId] = useState(null);
+  const active = SERVICES.find((s) => s.id === activeId) || null;
+  const detail = activeId ? SERVICE_DETAILS[activeId] : null;
+
   return (
     <section
       id="services"
@@ -42,9 +60,9 @@ export default function Services() {
             <span className="text-zinc-500">Under one roof.</span>
           </h2>
           <p className="mt-6 text-zinc-400 text-base sm:text-lg font-light max-w-xl">
-            Nine specialised verticals. One trusted workshop. From quick A/C
-            top-ups to full accidental restoration — our certified team handles
-            it all.
+            Ten specialised verticals. One trusted workshop. Click any service to
+            see what&apos;s included, parts we replace and why we&apos;re the right
+            shop for the job.
           </p>
         </motion.div>
 
@@ -52,18 +70,17 @@ export default function Services() {
           {SERVICES.map((s, i) => {
             const Icon = ICONS[s.icon];
             return (
-              <motion.a
+              <motion.button
                 key={s.id}
-                href={WHATSAPP_LINK(`Hi! I'm interested in: ${s.title}`)}
-                target="_blank"
-                rel="noopener noreferrer"
+                type="button"
+                onClick={() => setActiveId(s.id)}
                 data-testid={`service-card-${s.id}`}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: i * 0.06 }}
+                transition={{ duration: 0.5, delay: i * 0.05 }}
                 whileHover={{ y: -3 }}
-                className="group relative bg-[#0a0a0a] hover:bg-[#0e0e0e] p-7 sm:p-9 transition-colors duration-300 overflow-hidden cursor-pointer"
+                className="group relative text-left bg-[#0a0a0a] hover:bg-[#0e0e0e] p-7 sm:p-9 transition-colors duration-300 overflow-hidden cursor-pointer"
               >
                 {/* Hover glow */}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-[#007AFF]/10 via-transparent to-transparent pointer-events-none" />
@@ -78,7 +95,7 @@ export default function Services() {
                     )}
                   </div>
                   <span className="text-xs text-zinc-600 font-mono">
-                    0{i + 1}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
 
@@ -96,11 +113,18 @@ export default function Services() {
                     strokeWidth={2}
                   />
                 </div>
-              </motion.a>
+              </motion.button>
             );
           })}
         </div>
       </div>
+
+      <ServiceDetailModal
+        open={!!active}
+        onClose={() => setActiveId(null)}
+        service={active}
+        detail={detail}
+      />
     </section>
   );
 }

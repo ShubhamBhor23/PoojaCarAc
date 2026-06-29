@@ -1,12 +1,17 @@
 // Pooja Car A/C - Business constants
 export const BUSINESS = {
-  name: "Pooja Car A/C",
-  nameHindi: "पूजा कार ए/सी",
+  name: "Pooja Car AC",
+  fullName: "POOJA CAR AC & MULTI CAR SERVICE STATION",
+  shortName: "Pooja Car AC",
+  subName: "& Multi Car Service Station",
   tagline: "Complete Car Care Under One Roof",
+  subTagline: "Trusted Repairs. Expert Service. Guaranteed Satisfaction.",
   phone: "+91 98224 34730",
   phoneRaw: "+919822434730",
+  phoneShort: "9822434730",
   phone2: "+91 77760 28903",
   phone2Raw: "+917776028903",
+  phone2Short: "7776028903",
   whatsapp: "+91 94229 61417",
   whatsappRaw: "919422961417",
   email: "poojacarac@gmail.com",
@@ -121,24 +126,32 @@ export const COUNTERS = [
 
 export const INSURANCE_STEPS = [
   {
-    title: "Vehicle Inspection",
-    desc: "On-arrival damage survey with photographic documentation.",
+    title: "Accident Vehicle Reception",
+    desc: "Vehicle inspection and damage assessment upon arrival at our workshop.",
   },
   {
-    title: "Documentation Support",
-    desc: "We prepare every form — RC, policy, FIR, estimates.",
+    title: "Document Collection & Claim Registration",
+    desc: "Collection of RC, Insurance Policy, Driving Licence, Aadhaar Card, PAN Card, and claim form submission to initiate the insurance claim.",
   },
   {
-    title: "Insurance Coordination",
-    desc: "Direct liaison with surveyors & insurance desks.",
+    title: "Surveyor Inspection & Approval",
+    desc: "Insurance company appoints a surveyor who inspects the vehicle, verifies damages, and authorizes the repair process.",
   },
   {
-    title: "Repair Approval",
-    desc: "Cashless approval, transparent labour & parts list.",
+    title: "Parts Procurement & Repair Work",
+    desc: "Required spare parts are ordered. Denting, body repair, painting, and mechanical work are carried out as per approved estimates.",
   },
   {
-    title: "Vehicle Delivery",
-    desc: "Quality-checked, washed & handed over — stress-free.",
+    title: "Final Re-Inspection",
+    desc: "Completed vehicle is inspected again by the surveyor. Repair quality, replaced parts, and photographic documentation are verified.",
+  },
+  {
+    title: "Claim Settlement & Liability Approval",
+    desc: "Insurance company finalizes the claim amount and approves the settlement process.",
+  },
+  {
+    title: "Quality Check & Vehicle Delivery",
+    desc: "Final quality inspection, cleaning, and hassle-free vehicle handover to the customer.",
   },
 ];
 

@@ -1,8 +1,12 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, FileText } from "lucide-react";
 import { INSURANCE_STEPS, WHATSAPP_LINK } from "@/lib/constants";
+import { SERVICE_DETAILS } from "@/lib/services-detail";
+import ServiceDetailModal from "@/components/landing/ServiceDetailModal";
 
 export default function InsuranceTimeline() {
+  const [open, setOpen] = useState(false);
   return (
     <section
       id="insurance"
@@ -99,7 +103,7 @@ export default function InsuranceTimeline() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-20 text-center"
+          className="mt-20 flex flex-wrap justify-center gap-3"
         >
           <a
             href={WHATSAPP_LINK(
@@ -113,8 +117,24 @@ export default function InsuranceTimeline() {
             <ShieldCheck className="w-5 h-5" strokeWidth={1.8} />
             Start a Claim on WhatsApp
           </a>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            data-testid="insurance-details-cta"
+            className="inline-flex items-center gap-3 px-8 py-4 border border-white/15 text-white rounded-sm hover:bg-white/5 transition-colors"
+          >
+            <FileText className="w-5 h-5" strokeWidth={1.7} />
+            View Insurance Details
+          </button>
         </motion.div>
       </div>
+
+      <ServiceDetailModal
+        open={open}
+        onClose={() => setOpen(false)}
+        service={{ id: "insurance" }}
+        detail={SERVICE_DETAILS.insurance}
+      />
     </section>
   );
 }

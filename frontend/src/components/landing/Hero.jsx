@@ -121,13 +121,12 @@ export default function Hero() {
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-[88px] font-extrabold leading-[0.95] tracking-tight text-white max-w-4xl"
         >
-          Expert Car Service.
+          Complete Car Care
           <br />
-          <span className="text-gradient-silver">Repairs You Can</span>
-          <br />
+          <span className="text-gradient-silver">Under One</span>{" "}
           <span className="relative inline-block">
             <span className="relative">
-              Trust
+              Roof
               <svg
                 viewBox="0 0 200 12"
                 className="absolute -bottom-3 left-0 w-full h-3"
@@ -156,7 +155,6 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.3 }}
           className="mt-8 max-w-2xl text-base sm:text-lg font-light text-zinc-300 leading-relaxed"
         >
-          {BUSINESS.tagline}.{" "}
           <span className="text-white font-medium">{BUSINESS.subTagline}</span>
           <br className="hidden sm:block" />
           From A/C servicing to engine repairs, suspension, electricals,

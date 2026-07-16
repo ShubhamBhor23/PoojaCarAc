@@ -85,34 +85,33 @@ export default function Contact() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="lg:col-span-5 flex flex-col gap-3"
           >
-            <a
-              href={CALL_LINK}
-              data-testid="contact-call"
+            <div
+              data-testid="contact-call-wrap"
               className="glass p-6 rounded-sm flex items-center gap-4 group hover:bg-white/5 transition-colors"
             >
-              <div className="w-12 h-12 rounded-md bg-[#007AFF]/15 border border-[#007AFF]/30 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-md bg-[#007AFF]/15 border border-[#007AFF]/30 flex items-center justify-center shrink-0">
                 <Phone className="w-5 h-5 text-[#007AFF]" strokeWidth={1.6} />
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <div className="text-[10px] uppercase tracking-widest text-zinc-500">
                   Call us
                 </div>
-                <div className="text-white font-medium text-base">
+                <a
+                  href={CALL_LINK}
+                  data-testid="contact-call"
+                  className="block text-white font-medium text-base hover:text-[#007AFF] transition-colors"
+                >
                   {BUSINESS.phone}
-                </div>
+                </a>
                 <a
                   href={`tel:${BUSINESS.phone2Raw}`}
                   data-testid="contact-call-2"
-                  className="text-zinc-400 hover:text-white text-sm transition-colors"
-                  onClick={(e) => e.stopPropagation()}
+                  className="block text-zinc-400 hover:text-white text-sm transition-colors"
                 >
                   {BUSINESS.phone2}
                 </a>
               </div>
-              <span className="text-xs text-zinc-500 group-hover:text-[#007AFF] transition-colors">
-                Tap →
-              </span>
-            </a>
+            </div>
 
             <a
               href={WHATSAPP_LINK()}

@@ -208,6 +208,46 @@ export const REVIEWS = [
 
 export const GALLERY = Array.from({ length: 19 }, (_, i) => `/assets/workshop-${i + 1}.jpeg`);
 
+// Curated 6-photo showcase: 5 fresh feature shots + 1 detail from the workshop set
+export const SHOWCASE = [
+  {
+    src: "/assets/feature-3.webp",
+    title: "The Workshop",
+    caption: "Pooja Car AC — Multi Car Service Station, Savedi",
+    span: "lg:col-span-7 lg:row-span-2",
+  },
+  {
+    src: "/assets/feature-2.webp",
+    title: "Service Bays",
+    caption: "Twin-post lifts & dedicated A/C recovery station",
+    span: "lg:col-span-5",
+  },
+  {
+    src: "/assets/feature-5.webp",
+    title: "Live Diagnostics",
+    caption: "Certified technicians at work",
+    span: "lg:col-span-5",
+  },
+  {
+    src: "/assets/feature-1.webp",
+    title: "Genuine Spares",
+    caption: "In-house parts counter — original components only",
+    span: "lg:col-span-4",
+  },
+  {
+    src: "/assets/feature-4.webp",
+    title: "Precision Repairs",
+    caption: "Suspension, brakes & mechanical overhaul",
+    span: "lg:col-span-4",
+  },
+  {
+    src: "/assets/workshop-9.jpeg",
+    title: "Fitment & Finishing",
+    caption: "Quality-checked before every delivery",
+    span: "lg:col-span-4",
+  },
+];
+
 export const BRANDS = [
   { name: "Maruti Suzuki", file: "suzuki.png" },
   { name: "Hyundai", file: "hyundai.png" },

@@ -1,96 +1,93 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, Camera } from "lucide-react";
-import { GALLERY } from "@/lib/constants";
-
-// Bento-style masonry layout using all 19 workshop photos for a rich photo dump
-const TILE_SPANS = [
-  "row-span-2",
-  "",
-  "",
-  "row-span-2",
-  "",
-  "",
-  "row-span-2",
-  "",
-  "",
-  "",
-  "row-span-2",
-  "",
-  "",
-  "row-span-2",
-  "",
-  "",
-  "row-span-2",
-  "",
-  "",
-];
+import { X, ArrowUpRight, Plus } from "lucide-react";
+import { SHOWCASE } from "@/lib/constants";
 
 export default function Gallery() {
-  const [lightboxIdx, setLightboxIdx] = useState(null);
-
-  const next = () => setLightboxIdx((i) => (i + 1) % GALLERY.length);
-  const prev = () =>
-    setLightboxIdx((i) => (i - 1 + GALLERY.length) % GALLERY.length);
+  const [active, setActive] = useState(null);
 
   return (
     <section
       id="gallery"
       data-testid="gallery-section"
-      className="relative py-24 sm:py-32 bg-[#0a0a0a] border-t border-white/5"
+      className="relative py-24 sm:py-32 bg-[#0a0a0a] border-t border-white/5 overflow-hidden"
     >
+      {/* faint grid + glow */}
+      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] rounded-full bg-[#007AFF]/8 blur-[150px] pointer-events-none" />
+
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-14"
         >
           <div className="max-w-2xl">
             <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#007AFF] mb-4">
-              The Garage · Photo Dump
+              Inside the Station
             </div>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.02] tracking-tight">
-              Inside the workshop.
+              Where the work
               <br />
-              <span className="text-zinc-500">Real work, real cars.</span>
+              <span className="text-zinc-500">actually happens.</span>
             </h2>
-            <p className="mt-5 text-zinc-400 font-light max-w-xl">
-              A walk-through of our bays, equipment, ongoing jobs and genuine
-              parts. Tap any photo to view fullscreen.
-            </p>
           </div>
-          <div className="flex items-center gap-2 text-zinc-500 text-sm">
-            <Camera className="w-4 h-4" strokeWidth={1.6} />
-            <span>{GALLERY.length} photos</span>
-          </div>
+          <p className="text-zinc-400 text-sm max-w-xs font-light">
+            No stock imagery. Every frame below is our real workshop, our lifts,
+            our team. Tap any photo to view it full-frame.
+          </p>
         </motion.div>
 
-        {/* Masonry — uses all 19 workshop photos */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 auto-rows-[160px] sm:auto-rows-[220px] gap-3">
-          {GALLERY.map((src, i) => (
+        {/* Editorial bento grid — 12 col */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4 auto-rows-[220px] sm:auto-rows-[260px]">
+          {SHOWCASE.map((item, i) => (
             <motion.button
-              key={src}
-              initial={{ opacity: 0, scale: 0.96 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-30px" }}
-              transition={{ duration: 0.45, delay: (i % 8) * 0.04 }}
-              onClick={() => setLightboxIdx(i)}
-              data-testid={`gallery-tile-${i}`}
-              className={`group relative overflow-hidden rounded-sm border border-white/5 ${TILE_SPANS[i] || ""}`}
+              key={item.src}
+              type="button"
+              onClick={() => setActive(item)}
+              data-testid={`showcase-tile-${i}`}
+              initial={{ opacity: 0, y: 40, clipPath: "inset(0 0 100% 0)" }}
+              whileInView={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{
+                duration: 0.8,
+                delay: (i % 3) * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className={`group relative overflow-hidden rounded-sm border border-white/5 bg-[#0e0e0e] text-left ${item.span}`}
             >
               <img
-                src={src}
-                alt={`Workshop photo ${i + 1}`}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                src={item.src}
+                alt={item.title}
                 loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover opacity-85 grayscale-[15%] transition-all duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:opacity-100 group-hover:grayscale-0"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="absolute bottom-3 left-3 right-3 text-left text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="px-2 py-1 bg-black/60 rounded-sm">
-                  View larger · {String(i + 1).padStart(2, "0")}
-                </span>
+              {/* spotlight vignette */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_50%_120%,rgba(0,122,255,0.25),transparent_60%)]" />
+
+              {/* index */}
+              <span className="absolute top-4 left-4 font-mono text-[11px] text-white/60 tracking-widest">
+                {String(i + 1).padStart(2, "0")} / {String(SHOWCASE.length).padStart(2, "0")}
+              </span>
+
+              {/* expand icon */}
+              <span className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white translate-y-1 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                <Plus className="w-4 h-4" />
+              </span>
+
+              {/* caption */}
+              <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="h-px w-6 bg-[#007AFF] transition-all duration-500 group-hover:w-10" />
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-white">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="text-xs text-zinc-300/80 font-light pl-8 max-w-sm">
+                  {item.caption}
+                </p>
               </div>
             </motion.button>
           ))}
@@ -99,63 +96,45 @@ export default function Gallery() {
 
       {/* Lightbox */}
       <AnimatePresence>
-        {lightboxIdx !== null && (
+        {active && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-4"
-            onClick={() => setLightboxIdx(null)}
-            data-testid="gallery-lightbox"
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-[100] bg-black/96 backdrop-blur-lg flex items-center justify-center p-4"
+            onClick={() => setActive(null)}
+            data-testid="showcase-lightbox"
           >
             <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setLightboxIdx(null);
-              }}
-              data-testid="lightbox-close"
-              className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+              onClick={() => setActive(null)}
+              data-testid="showcase-lightbox-close"
               aria-label="Close"
+              className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors z-10"
             >
               <X className="w-5 h-5" />
             </button>
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                prev();
-              }}
-              data-testid="lightbox-prev"
-              className="absolute left-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
-              aria-label="Previous"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <motion.img
-              key={lightboxIdx}
-              src={GALLERY[lightboxIdx]}
-              alt="Workshop"
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
+            <motion.figure
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[85vh] max-w-[92vw] object-contain rounded-sm shadow-[0_30px_120px_rgba(0,122,255,0.2)]"
-            />
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                next();
-              }}
-              data-testid="lightbox-next"
-              className="absolute right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
-              aria-label="Next"
+              className="max-w-5xl w-full"
             >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-            <div className="absolute bottom-5 left-1/2 -translate-x-1/2 text-xs text-zinc-400">
-              {lightboxIdx + 1} / {GALLERY.length}
-            </div>
+              <img
+                src={active.src}
+                alt={active.title}
+                className="w-full max-h-[78vh] object-contain rounded-sm shadow-[0_40px_140px_rgba(0,122,255,0.15)]"
+              />
+              <figcaption className="mt-4 flex items-center gap-3">
+                <span className="h-px w-8 bg-[#007AFF]" />
+                <span className="font-display text-lg font-bold text-white">
+                  {active.title}
+                </span>
+                <span className="text-sm text-zinc-400">— {active.caption}</span>
+              </figcaption>
+            </motion.figure>
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,0 +1,28 @@
+{
+  "summary": "Frontend-only regression testing of Pooja Car AC landing site. All critical flows verified: hero headline renders visible after animation, all 11 sections load, hero CTAs have correct hrefs, navbar anchor smooth-scroll (Lenis) works (nav-gallery scrolled to y=4013), all 10 service cards open ServiceDetailModal and close via Escape, 6 showcase tiles open lightbox correctly, insurance timeline has 7 steps and details modal lists all 10 cashless companies, contact/footer links correct, Google Maps iframe present, sticky mobile CTAs visible below lg. No horizontal overflow at 1920; minor 10px overflow at 414px width.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Mobile 414x896", "issues": ["10px horizontal overflow on <html> (very minor, likely a decorative element or motion transform); not visually noticeable"]}
+    ],
+    "code_quality": [
+      {"component": "Contact.jsx", "issue": "React hydration warning: nested <a> tag - contact-call-2 (tel:+917776028903) is rendered inside the parent contact-call <a> tag. Invalid HTML and produces console error. Should be moved outside the parent anchor.", "priority": "MEDIUM"}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix nested <a> inside <a> in /app/frontend/src/components/landing/Contact.jsx around lines 88-103 — move contact-call-2 anchor out of the contact-call anchor to eliminate hydration error.",
+    "(Optional) Investigate ~10px horizontal overflow at 414px viewport; check for a motion parallax layer or full-bleed element."
+  ],
+  "critical_code_review_comments": [
+    "Contact.jsx has invalid nested anchor tags causing a React hydration console error — should be flattened."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "~98%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Static React site, no backend. All data-testids verified. Only outstanding issue is nested-anchor hydration warning in Contact.jsx. Lenis + hero masked reveal work correctly — hero text is visible and anchor nav scrolls to correct sections."
+}

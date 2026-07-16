@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
   Phone,
   MessageCircle,
@@ -41,13 +41,25 @@ const floatCards = [
 
 export default function Hero() {
   return (
+    <HeroInner />
+  );
+}
+
+function HeroInner() {
+  const { scrollY } = useScroll();
+  const bgY = useTransform(scrollY, [0, 800], [0, 140]);
+  const bgScale = useTransform(scrollY, [0, 800], [1.05, 1.18]);
+  const contentY = useTransform(scrollY, [0, 600], [0, 60]);
+  const contentOpacity = useTransform(scrollY, [0, 500], [1, 0]);
+
+  return (
     <section
       id="top"
       data-testid="hero-section"
       className="relative min-h-screen w-full overflow-hidden bg-black"
     >
-      {/* Background */}
-      <div className="absolute inset-0">
+      {/* Background — scroll parallax */}
+      <motion.div className="absolute inset-0" style={{ y: bgY, scale: bgScale }}>
         <img
           src={HERO_BG}
           alt="Premium luxury car at night"
@@ -55,13 +67,16 @@ export default function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/50 to-black" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/30 to-transparent" />
-      </div>
+      </motion.div>
 
       {/* Subtle blue glow */}
       <div className="absolute -top-40 left-1/4 w-[600px] h-[600px] rounded-full bg-[#007AFF]/15 blur-[160px] pointer-events-none" />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-36 sm:pt-40 pb-32 lg:pb-20 min-h-screen flex flex-col justify-center">
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-36 sm:pt-40 pb-32 lg:pb-20 min-h-screen flex flex-col justify-center"
+      >
         {/* Trust pills */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -116,36 +131,62 @@ export default function Hero() {
 
         {/* Headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-[88px] font-extrabold leading-[0.95] tracking-tight text-white max-w-4xl"
+          initial="hidden"
+          animate="show"
+          variants={{
+            hidden: {},
+            show: { transition: { staggerChildren: 0.14, delayChildren: 0.15 } },
+          }}
         >
-          Complete Car Care
-          <br />
-          <span className="text-gradient-silver">Under One</span>{" "}
-          <span className="relative inline-block">
-            <span className="relative">
-              Roof
-              <svg
-                viewBox="0 0 200 12"
-                className="absolute -bottom-3 left-0 w-full h-3"
-                preserveAspectRatio="none"
+          {["Complete Car Care", "Under One Roof"].map((line, li) => (
+            <span
+              key={li}
+              className="block overflow-hidden"
+              style={{ paddingBottom: "0.08em" }}
+            >
+              <motion.span
+                className="block"
+                variants={{
+                  hidden: { y: "110%" },
+                  show: {
+                    y: "0%",
+                    transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+                  },
+                }}
               >
-                <motion.path
-                  d="M2 8 Q 100 -2 198 6"
-                  stroke="#007AFF"
-                  strokeWidth="3"
-                  fill="none"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.4, delay: 1, ease: "easeOut" }}
-                />
-              </svg>
+                {li === 1 ? (
+                  <>
+                    <span className="text-gradient-silver">Under One</span>{" "}
+                    <span className="relative inline-block">
+                      <span className="relative">
+                        Roof
+                        <svg
+                          viewBox="0 0 200 12"
+                          className="absolute -bottom-2 left-0 w-full h-3"
+                          preserveAspectRatio="none"
+                        >
+                          <motion.path
+                            d="M2 8 Q 100 -2 198 6"
+                            stroke="#007AFF"
+                            strokeWidth="3"
+                            fill="none"
+                            strokeLinecap="round"
+                            initial={{ pathLength: 0 }}
+                            animate={{ pathLength: 1 }}
+                            transition={{ duration: 1.4, delay: 1.3, ease: "easeOut" }}
+                          />
+                        </svg>
+                      </span>
+                      .
+                    </span>
+                  </>
+                ) : (
+                  line
+                )}
+              </motion.span>
             </span>
-            .
-          </span>
+          ))}
         </motion.h1>
 
         {/* Sub */}
@@ -229,7 +270,7 @@ export default function Hero() {
             </div>
           ))}
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Floating service cards */}
       {floatCards.map((c, i) => {

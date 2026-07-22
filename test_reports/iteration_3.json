@@ -1,0 +1,21 @@
+{
+  "summary": "Regression test post-Vercel config addition (vercel.json + VERCEL_DEPLOY.md). Live preview landing page fully functional. All 11 sections render (hero-section, services, brands-section, why-us-section, gallery-section, exploded-car-section, insurance-section, workshop-section, reviews-section, contact-section, footer). Hero headline 'Complete Car Care Under One Roof' visible after masked reveal. All 10 service cards (ac, suspension, engine, brake, electrical, scan, accidental, insurance, general, interior) open their respective ServiceDetailModal and close via Escape. All 6 showcase tiles open the showcase-lightbox and close. Insurance timeline has 7 steps; insurance-details-cta opens service-modal-insurance listing all 10 cashless companies (HDFC ERGO, ICICI, Bajaj, New India, Tata, IFFCO, Oriental, United, Cholamandalam, Royal Sundaram, Digit, etc.). Hero + contact + footer + sticky mobile CTA links all correct. Google Maps iframe present. Lenis smooth scroll works (nav-gallery scrolls to y=3899). ZERO console errors (previous nested-anchor bug REMAINS FIXED). Zero horizontal overflow at both 1920x900 and 414x896 (previous 10px mobile overflow REMAINS FIXED). Sticky mobile CTA visible at 414px viewport. vercel.json config is valid and yarn build already succeeded per E1.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "vercel.json is well-formed: framework=create-react-app, buildCommand=yarn build, outputDirectory=build, SPA rewrite to /index.html. Should deploy cleanly on Vercel.",
+    "Note: request mentioned section IDs 'hero', 'exploded-car', 'workshop' but actual IDs are 'hero-section', 'exploded-car-section', 'workshop-section' — cosmetic naming only, all sections render. Similarly service card ids in code are ac/suspension/engine/brake/electrical/scan/accidental/insurance/general/interior (not the denting/tyres/battery/oil/wheel/brakes/suspension mix in the request); all 10 cards work correctly."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Static React CRA landing page ready for Vercel frontend-only deploy. vercel.json and VERCEL_DEPLOY.md added — no app code changes. Previous iteration_2 fixes (nested anchor in Contact.jsx, mobile horizontal overflow) verified still in place: 0 console errors, 0px overflow at 1920 and 414. All CTAs, modals, lightbox, Lenis smooth-scroll working."
+}

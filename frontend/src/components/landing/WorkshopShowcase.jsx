@@ -1,114 +1,60 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { GALLERY } from "@/lib/constants";
+import { motion } from "framer-motion";
 
-const SLIDES = [GALLERY[1], GALLERY[6], GALLERY[15], GALLERY[18]];
+const STATS = [
+  ["9", "Service Bays"],
+  ["12", "Certified Technicians"],
+  ["100%", "Genuine Parts"],
+  ["24/7", "Roadside Support"],
+];
 
 export default function WorkshopShowcase() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y1 = useTransform(scrollYProgress, [0, 1], [80, -80]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [40, -40]);
-  const y3 = useTransform(scrollYProgress, [0, 1], [120, -120]);
-
   return (
     <section
-      ref={ref}
       data-testid="workshop-section"
       className="relative py-24 sm:py-32 bg-[#070707] border-t border-white/5 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-5">
+      {/* ambient glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] rounded-full bg-[#007AFF]/8 blur-[150px] pointer-events-none" />
+
+      <div className="relative max-w-5xl mx-auto px-5 sm:px-8 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#007AFF] mb-5">
+            The Workshop
+          </div>
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.02] tracking-tight">
+            A modern bay for every job.
+          </h2>
+          <p className="mt-6 max-w-2xl mx-auto text-zinc-400 font-light leading-relaxed text-base sm:text-lg">
+            Dedicated service bays, OBD-II scanners, hydraulic lifts and a
+            stocked spare-parts inventory — built for speed, calibrated for
+            precision.
+          </p>
+        </motion.div>
+
+        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 border border-white/5">
+          {STATS.map(([v, l], i) => (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              key={l}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              data-testid={`workshop-stat-${i}`}
+              className="bg-[#0a0a0a] p-7 sm:p-9"
             >
-              <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#007AFF] mb-4">
-                The Workshop
-              </div>
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.02] tracking-tight">
-                A modern bay
-                <br />
-                <span className="text-zinc-500">for every job.</span>
-              </h2>
-              <p className="mt-6 text-zinc-400 font-light leading-relaxed">
-                Dedicated service bays, OBD-II scanners, hydraulic lifts and a
-                stocked spare-parts inventory — built for speed, calibrated for
-                precision.
-              </p>
-
-              <dl className="mt-10 grid grid-cols-2 gap-px bg-white/5 border border-white/5">
-                {[
-                  ["9", "Service Bays"],
-                  ["12", "Certified Technicians"],
-                  ["100%", "Genuine Parts"],
-                  ["24/7", "Roadside Support"],
-                ].map(([v, l]) => (
-                  <div key={l} className="bg-[#0a0a0a] p-5">
-                    <dt className="font-display text-3xl font-bold text-white">
-                      {v}
-                    </dt>
-                    <dd className="text-[11px] uppercase tracking-widest text-zinc-500 mt-1">
-                      {l}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <dt className="font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-none">
+                {v}
+              </dt>
+              <dd className="mt-2.5 text-[11px] uppercase tracking-[0.18em] text-zinc-500 leading-snug">
+                {l}
+              </dd>
             </motion.div>
-          </div>
-
-          <div className="lg:col-span-7 relative">
-            <div className="grid grid-cols-2 gap-4 sm:gap-6">
-              <motion.div style={{ y: y1 }} className="space-y-4 sm:space-y-6">
-                <div className="overflow-hidden rounded-sm border border-white/5">
-                  <img
-                    src={SLIDES[0]}
-                    alt="Workshop bay"
-                    className="w-full aspect-[3/4] object-cover hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="overflow-hidden rounded-sm border border-white/5">
-                  <img
-                    src={SLIDES[1]}
-                    alt="Repair process"
-                    className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                  />
-                </div>
-              </motion.div>
-              <motion.div
-                style={{ y: y2 }}
-                className="space-y-4 sm:space-y-6 mt-10"
-              >
-                <div className="overflow-hidden rounded-sm border border-white/5">
-                  <img
-                    src={SLIDES[2]}
-                    alt="Equipment"
-                    className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                  />
-                </div>
-                <motion.div
-                  style={{ y: y3 }}
-                  className="overflow-hidden rounded-sm border border-white/5"
-                >
-                  <img
-                    src={SLIDES[3]}
-                    alt="Service bay"
-                    className="w-full aspect-[3/4] object-cover hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                  />
-                </motion.div>
-              </motion.div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

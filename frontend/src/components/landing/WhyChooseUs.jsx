@@ -98,12 +98,12 @@ export default function WhyChooseUs() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
               data-testid={`counter-${i}`}
-              className="bg-[#0a0a0a] p-8 sm:p-10"
+              className="bg-[#0a0a0a] p-6 sm:p-10"
             >
-              <div className="font-display text-5xl sm:text-6xl font-extrabold text-white tracking-tighter leading-none">
+              <div className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight sm:tracking-tighter leading-none tabular-nums break-words">
                 <AnimatedCounter value={c.value} suffix={c.suffix} />
               </div>
-              <div className="mt-3 text-xs uppercase tracking-[0.2em] text-zinc-500">
+              <div className="mt-3 text-[11px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] text-zinc-500 leading-snug">
                 {c.label}
               </div>
             </motion.div>

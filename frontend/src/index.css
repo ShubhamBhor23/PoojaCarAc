@@ -139,6 +139,15 @@ html {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+/* Keep gallery hover effects off touch devices to avoid sticky hover and extra GPU work on mobile. */
+@media (hover: hover) and (pointer: fine) {
+    .gallery-tile:hover .gallery-image {
+        transform: scale(1.06);
+        opacity: 1;
+        filter: grayscale(0);
+    }
+}
+
 /* Spotlight radial gradient */
 .bg-spotlight {
     background:

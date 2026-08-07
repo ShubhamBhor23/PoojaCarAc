@@ -208,40 +208,52 @@ export const REVIEWS = [
 
 export const GALLERY = Array.from({ length: 19 }, (_, i) => `/assets/workshop-${i + 1}.jpeg`);
 
-// Curated 6-photo showcase: 5 fresh feature shots + 1 detail from the workshop set
+// Curated 6-photo showcase: responsive, compressed derivatives keep the gallery light on mobile
 export const SHOWCASE = [
   {
-    src: "/assets/feature-3.webp",
+    src: "/assets/gallery/gallery-3-1280.webp",
+    srcSet: "/assets/gallery/gallery-3-640.webp 640w, /assets/gallery/gallery-3-960.webp 960w, /assets/gallery/gallery-3-1280.webp 1280w",
+    fallbackSrc: "/assets/feature-3.webp",
     title: "The Workshop",
     caption: "Pooja Car AC — Multi Car Service Station, Savedi",
     span: "lg:col-span-7 lg:row-span-2",
   },
   {
-    src: "/assets/feature-2.webp",
+    src: "/assets/gallery/gallery-2-1280.webp",
+    srcSet: "/assets/gallery/gallery-2-640.webp 640w, /assets/gallery/gallery-2-960.webp 960w, /assets/gallery/gallery-2-1280.webp 1280w",
+    fallbackSrc: "/assets/feature-2.webp",
     title: "Service Bays",
     caption: "Twin-post lifts & dedicated A/C recovery station",
     span: "lg:col-span-5",
   },
   {
-    src: "/assets/feature-5.webp",
+    src: "/assets/gallery/gallery-5-1280.webp",
+    srcSet: "/assets/gallery/gallery-5-640.webp 640w, /assets/gallery/gallery-5-960.webp 960w, /assets/gallery/gallery-5-1280.webp 1280w",
+    fallbackSrc: "/assets/feature-5.webp",
     title: "Live Diagnostics",
     caption: "Certified technicians at work",
     span: "lg:col-span-5",
   },
   {
-    src: "/assets/feature-1.webp",
+    src: "/assets/gallery/gallery-1-1280.webp",
+    srcSet: "/assets/gallery/gallery-1-640.webp 640w, /assets/gallery/gallery-1-960.webp 960w, /assets/gallery/gallery-1-1280.webp 1280w",
+    fallbackSrc: "/assets/feature-1.webp",
     title: "Genuine Spares",
     caption: "In-house parts counter — original components only",
     span: "lg:col-span-4",
   },
   {
-    src: "/assets/feature-4.webp",
+    src: "/assets/gallery/gallery-4-1280.webp",
+    srcSet: "/assets/gallery/gallery-4-640.webp 640w, /assets/gallery/gallery-4-960.webp 960w, /assets/gallery/gallery-4-1280.webp 1280w",
+    fallbackSrc: "/assets/feature-4.webp",
     title: "Precision Repairs",
     caption: "Suspension, brakes & mechanical overhaul",
     span: "lg:col-span-4",
   },
   {
-    src: "/assets/workshop-9.jpeg",
+    src: "/assets/gallery/gallery-6-1280.webp",
+    srcSet: "/assets/gallery/gallery-6-640.webp 640w, /assets/gallery/gallery-6-960.webp 960w, /assets/gallery/gallery-6-1280.webp 1280w",
+    fallbackSrc: "/assets/workshop-9.jpeg",
     title: "Fitment & Finishing",
     caption: "Quality-checked before every delivery",
     span: "lg:col-span-4",

@@ -47,21 +47,30 @@ export default function Gallery() {
               type="button"
               onClick={() => setActive(item)}
               data-testid={`showcase-tile-${i}`}
-              initial={{ opacity: 0, y: 40, clipPath: "inset(0 0 100% 0)" }}
-              whileInView={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{
                 duration: 0.8,
                 delay: (i % 3) * 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`group relative overflow-hidden rounded-sm border border-white/5 bg-[#0e0e0e] text-left ${item.span}`}
+              className={`gallery-tile group relative overflow-hidden rounded-sm border border-white/5 bg-[#0e0e0e] text-left ${item.span}`}
             >
               <img
                 src={item.src}
+                srcSet={item.srcSet}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 58vw"
                 alt={item.title}
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover opacity-85 grayscale-[15%] transition-all duration-[900ms] ease-out group-hover:scale-[1.06] group-hover:opacity-100 group-hover:grayscale-0"
+                decoding="async"
+                fetchPriority="low"
+                onError={(event) => {
+                  if (event.currentTarget.src !== item.fallbackSrc) {
+                    event.currentTarget.src = item.fallbackSrc;
+                  }
+                }}
+                className="gallery-image absolute inset-0 w-full h-full object-cover opacity-85 grayscale-[15%] transition-all duration-[900ms] ease-out"
               />
               {/* spotlight vignette */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
@@ -124,7 +133,17 @@ export default function Gallery() {
             >
               <img
                 src={active.src}
+                srcSet={active.srcSet}
+                sizes="(max-width: 639px) 94vw, 80vw"
                 alt={active.title}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                onError={(event) => {
+                  if (event.currentTarget.src !== active.fallbackSrc) {
+                    event.currentTarget.src = active.fallbackSrc;
+                  }
+                }}
                 className="w-full max-h-[78vh] object-contain rounded-sm shadow-[0_40px_140px_rgba(0,122,255,0.15)]"
               />
               <figcaption className="mt-4 flex items-center gap-3">

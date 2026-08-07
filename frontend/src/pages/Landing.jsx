@@ -30,8 +30,18 @@ export default function Landing() {
     m.setAttribute("content", desc);
   }, []);
 
-  // Lenis smooth momentum scrolling
+  // Lenis smooth momentum scrolling is desktop-only; native touch scrolling is
+  // lighter and lets Android/iOS prioritize image decoding and lazy loading.
   useEffect(() => {
+    const supportsFinePointer =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(pointer: fine)").matches;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    if (!supportsFinePointer || prefersReducedMotion) return undefined;
+
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

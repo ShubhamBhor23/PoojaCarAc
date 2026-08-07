@@ -101,3 +101,54 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+## user_problem_statement: "Optimize the static gallery so uploaded workshop photos load smoothly on Android, iOS, and web"
+## backend:
+##   - task: "Existing API/service health"
+##     implemented: true
+##     working: false
+##     file: "/app/backend/server.py"
+##     stuck_count: 0
+##     priority: "medium"
+##     needs_retesting: false
+##     status_history:
+##         -working: "NA"
+##         -agent: "main"
+##         -comment: "No backend code changed; verify the existing API/service remains healthy before frontend validation."
+##         -working: false
+##         -agent: "testing"
+##         -comment: "CRITICAL: Backend service is NOT running. FastAPI application fails to start with KeyError: 'MONGO_URL'. Missing /app/backend/.env file with required environment variables (MONGO_URL, DB_NAME). Supervisor shows backend as RUNNING but it's in a crash loop. Backend logs show: 'File /app/backend/server.py, line 18, in <module> mongo_url = os.environ[MONGO_URL] KeyError: MONGO_URL'. The /api/ endpoint is completely unreachable (curl returns no response). NOTE: Per PRD, this is supposed to be a static React landing page with no backend/DB, but backend code exists and is configured to run via supervisor."
+##
+## frontend:
+##   - task: "Responsive gallery image loading and mobile scroll performance"
+##     implemented: true
+##     working: "NA"
+##     file: "/app/frontend/src/components/landing/Gallery.jsx"
+##     stuck_count: 0
+##     priority: "high"
+##     needs_retesting: true
+##     status_history:
+##         -working: "NA"
+##         -agent: "main"
+##         -comment: "Added responsive compressed gallery derivatives, srcSet/sizes/async decoding, fallback sources, lighter gallery reveal animation, touch-safe hover effects, and desktop-only Lenis scrolling. Lint and production build pass."
+##
+## metadata:
+##   created_by: "main_agent"
+##   version: "1.0"
+##   test_sequence: 2
+##   run_ui: false
+##
+## test_plan:
+##   current_focus:
+##     - "Existing API/service health"
+##     - "Responsive gallery image loading and mobile scroll performance"
+##   stuck_tasks: []
+##   test_all: false
+##   test_priority: "high_first"
+##
+## agent_communication:
+##     -agent: "main"
+##     -message: "Frontend optimization is implemented and build/lint pass. Test backend health first, then verify gallery loading, lightbox, and mobile-sized Android/iOS behavior."
+##     -agent: "testing"
+##     -message: "Backend health check FAILED. The FastAPI service is completely non-functional due to missing environment configuration. The backend requires /app/backend/.env file with MONGO_URL and DB_NAME variables, but this file does not exist. The application crashes on startup at line 18 of server.py when trying to access os.environ['MONGO_URL']. All /api routes are unreachable. Important context: The PRD indicates this should be a static React landing page with no backend/DB, so the backend may not be needed for the core application functionality. Recommend either: (1) creating the missing .env file with proper MongoDB configuration if backend is needed, or (2) removing/disabling the backend service if it's not part of the intended architecture."
+

@@ -122,25 +122,27 @@
 ## frontend:
 ##   - task: "Responsive gallery image loading and mobile scroll performance"
 ##     implemented: true
-##     working: "NA"
+##     working: true
 ##     file: "/app/frontend/src/components/landing/Gallery.jsx"
 ##     stuck_count: 0
 ##     priority: "high"
-##     needs_retesting: true
+##     needs_retesting: false
 ##     status_history:
 ##         -working: "NA"
 ##         -agent: "main"
 ##         -comment: "Added responsive compressed gallery derivatives, srcSet/sizes/async decoding, fallback sources, lighter gallery reveal animation, touch-safe hover effects, and desktop-only Lenis scrolling. Lint and production build pass."
+##         -working: true
+##         -agent: "testing"
+##         -comment: "PASSED: Comprehensive testing across Desktop (1440x900), Android (390x844), and iOS (393x852) viewports. All 6 gallery tiles load correctly with complete=true and valid naturalWidth. Responsive image optimization working perfectly: Desktop loads 960.webp derivatives, mobile devices load 640.webp derivatives from /assets/gallery/. No console errors, no broken image requests, no blank sections. Lightbox opens/closes correctly on all viewports with proper image loading. Scrolling is responsive on all devices including mobile. Gallery optimization is fully functional."
 ##
 ## metadata:
 ##   created_by: "main_agent"
 ##   version: "1.0"
-##   test_sequence: 2
-##   run_ui: false
+##   test_sequence: 3
+##   run_ui: true
 ##
 ## test_plan:
 ##   current_focus:
-##     - "Existing API/service health"
 ##     - "Responsive gallery image loading and mobile scroll performance"
 ##   stuck_tasks: []
 ##   test_all: false
@@ -152,3 +154,7 @@
 ##     -agent: "testing"
 ##     -message: "Backend health check FAILED. The FastAPI service is completely non-functional due to missing environment configuration. The backend requires /app/backend/.env file with MONGO_URL and DB_NAME variables, but this file does not exist. The application crashes on startup at line 18 of server.py when trying to access os.environ['MONGO_URL']. All /api routes are unreachable. Important context: The PRD indicates this should be a static React landing page with no backend/DB, so the backend may not be needed for the core application functionality. Recommend either: (1) creating the missing .env file with proper MongoDB configuration if backend is needed, or (2) removing/disabling the backend service if it's not part of the intended architecture."
 
+##     -agent: "main"
+##     -message: "Backend check found an unrelated missing protected environment configuration; static frontend does not call the backend. User approved frontend validation. Test desktop, Android-sized, and iOS-sized viewports, including gallery images and lightbox."
+##     -agent: "testing"
+##     -message: "Frontend gallery optimization testing COMPLETE. All tests passed across Desktop (1440x900), Android (390x844), and iOS (393x852) viewports. Key findings: (1) All 6 gallery tiles render correctly with complete images, (2) Responsive srcSet working perfectly - desktop loads 960.webp, mobile loads 640.webp from /assets/gallery/, (3) No console errors or broken image requests, (4) Lightbox functionality works on all viewports, (5) Scrolling is responsive on mobile and desktop. The gallery optimization is production-ready."
